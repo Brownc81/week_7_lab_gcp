@@ -1,0 +1,23 @@
+04/29/2026
+Week_7_lab_gcp
+
+backup bucket name - static_website_bucket61 
+
+Static web bucket61 - Static_web bucket61
+Bucket iam binding
+
+ Is Terraform a good tool to provision buckets? You can create a in the console in 30 second while terraform is Infrastructure as Code (IaC) for long term usage. Terraform designed to provide consistency, reproduction and offer the ability to have audit trail.
+ Is Terraform an ideal tool to upload objects into buckets? Why or why not? Terraform is a provisioning tool you have to terraform apply often and its not designed for frequent updates. Terraform can work argument that small static files, it helps with code placment and for bootstrapping content into your bucket.
+ Explain how you wrote the output (if you did). The output can be challenging.
+    - started by researching the output block syntax
+    - earned the difference between arguments and attributes
+    - found that value = is the required argument inside an output block
+    - discovered google_storage_bucket exports two attributes — url and self_link
+    - referenced the attribute using dot notation: google_storage_bucket.static_web_bucket61.self_link
+ IAM and access:
+   - Did you need uniform bucket-level access? Do you know what it does? Google Cloud Storage use Cloud IAM and ACLto control access. Once you disable ACL the uses IAM access in Google Cloud.
+   - Explain the IAM resource. Why is it needed? Was it hard to implement? Did the hints help? IAM is door that restricts you get into the bucket. I wasn't difficult to implement. The hints ensured that i was only add the correct permissions while making the bucket public.
+What setting did you change to enable static website hosting on the bucket? 
+    - Main_page_suffix = "index.html"
+    - Not_found_page = "404.html"
+What changes could improve this infrastructure? I could add my custom domain name I could add https and versioning to prevent overwriting.
